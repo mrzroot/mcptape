@@ -1,0 +1,4 @@
+node_modules/
+*.tape.jsonl
+coverage/
+.DS_Store

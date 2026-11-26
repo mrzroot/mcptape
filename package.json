@@ -1,0 +1,45 @@
+{
+  "name": "mcptape",
+  "version": "1.0.0",
+  "description": "Deterministic VCR flight recorder, offline replay proxy, chaos injector, and schema diff tool for MCP stdio servers.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "mcptape": "./bin/mcptape.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.fa.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/mcptape.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vcr",
+    "json-rpc",
+    "chaos-testing",
+    "ai-agents",
+    "ci",
+    "schema-diff"
+  ],
+  "author": "Mohammadreza Zare (mrzroot)",
+  "license": "MIT",
+  "homepage": "https://mrzroot.github.io/mcptape/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrzroot/mcptape.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mrzroot/mcptape/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
