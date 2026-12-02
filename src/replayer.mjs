@@ -68,7 +68,8 @@ export function createReplayEngine(tapePath, options = {}) {
     }
 
     const shouldChaos = chaos !== "none" && matchesTargetTool(msg) && rng() < failRate;
-    const delay = chaos === "latency" && shouldChaos ? Math.max(latencyMs, 50) : latencyMs;
+    // Latency chaos delays only the selected requests; without chaos, --latency-ms is a global delay.
+    const delay = chaos === "latency" ? (shouldChaos ? Math.max(latencyMs, 50) : 0) : latencyMs;
     if (delay > 0) {
       await new Promise((r) => setTimeout(r, delay));
     }

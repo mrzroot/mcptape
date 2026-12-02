@@ -155,3 +155,19 @@ test("diff detects breaking MCP tools/list schema regressions", async () => {
   assert.equal(diffCli.code, 1);
   assert.equal(readTape(v1Tape).exchanges.length, 1);
 });
+
+test("latency chaos scoped with --tool delays only that tool", async () => {
+  const { createReplayEngine } = await import("../src/replayer.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mcptape-lat-"));
+  const tape = path.join(dir, "t.jsonl");
+  const call = (id, name) => ({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: {} } });
+  fs.writeFileSync(tape, [
+    { type: "meta", version: 1 },
+    { type: "exchange", request: call(1, "slow"), response: { jsonrpc: "2.0", id: 1, result: {} } },
+    { type: "exchange", request: call(2, "fast"), response: { jsonrpc: "2.0", id: 2, result: {} } },
+  ].map((x) => JSON.stringify(x)).join("\n") + "\n");
+  const engine = createReplayEngine(tape, { chaos: "latency", latencyMs: 300, tool: "slow" });
+  const time = async (msg) => { const t = Date.now(); await engine.handleRequest(msg); return Date.now() - t; };
+  assert.ok((await time(call(1, "slow"))) >= 280);
+  assert.ok((await time(call(2, "fast"))) < 150);
+});
