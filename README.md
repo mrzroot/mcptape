@@ -8,6 +8,8 @@ AI coding agents (Claude Code, Cursor, Gemini CLI, Codex) talk to Model Context 
 
 `mcptape` records real JSON-RPC 2.0 traffic into deterministic `.tape.jsonl` cassettes, replays them offline as a real stdio MCP server, injects reproducible faults to test agent resilience, and catches breaking `tools/list` schema regressions before they ship.
 
+The browser studio compares two cassette schemas and shows the method, response state, and recorded duration for each exchange. Use the playback slider to follow the same position in both recordings.
+
 ## Features
 
 - **Zero runtime dependencies** (Node.js 18+ ESM, plus TypeScript declarations in `src/index.d.ts`).
