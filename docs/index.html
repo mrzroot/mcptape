@@ -1,70 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mcptape · VCR &amp; Chaos Proxy for MCP Servers</title>
   <meta name="description" content="Deterministic VCR flight recorder, offline replay proxy, chaos injector, and schema diff tool for MCP stdio servers." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #120e0a; --surface: #1b1510; --surface2: #261e16; --border: #3b2f23;
-      --text: #f5efe6; --muted: #b6a897; --accent: #f2b84b; --accent2: #d9822b; --on-accent: #1a1106;
-      --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
-    }
-    [data-theme="light"] {
-      --bg: #faf4e6; --surface: #fffdf8; --surface2: #f2e9d8; --border: #dfd2bc;
-      --text: #1c1610; --muted: #5e5042; --accent: #b8470a; --accent2: #92400e; --on-accent: #fffdf8;
-      --ok: #059669; --warn: #b45309; --bad: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif; line-height: 1.65;
-    }
-    code, pre, textarea { font-family: "JetBrains Mono", "Vazirmatn", monospace; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
-    .badge { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); color: var(--accent); }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    button, .btn {
-      cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 7px 14px; border-radius: 10px; font-family: inherit; font-size: .88rem; text-decoration: none;
-    }
-    button:hover, .btn:hover { border-color: var(--accent); }
-    .btn-primary { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 700; }
-    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 24px; }
-    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.2; }
-    .lead { color: var(--muted); margin: 0 0 18px; max-width: 70ch; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--accent); }
-    .card p { margin: 0; font-size: .9rem; color: var(--muted); }
-    .lab { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-top: 24px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tab.active { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 700; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
-    textarea {
-      width: 100%; min-height: 210px; background: var(--surface2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: .8rem; resize: vertical;
-    }
-    pre {
-      background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; overflow-x: auto; font-size: .82rem; margin: 0;
-    }
-    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600; margin-inline-end: 6px; }
-    .pill.ok { background: rgba(52,211,153,.15); color: var(--ok); }
-    .pill.bad { background: rgba(248,113,113,.15); color: var(--bad); }
-    .pill.warn { background: rgba(251,191,36,.15); color: var(--warn); }
-    footer { margin-top: 40px; color: var(--muted); font-size: .86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    footer a { color: var(--accent); }
-  </style>
-<link rel="stylesheet" href="/assets/studio-mark.css"><script defer src="motion.js"></script></head>
+  <link rel="canonical" href="https://mrzroot.github.io/mcptape/">
+  <link rel="alternate" hreflang="en" href="https://mrzroot.github.io/mcptape/?lang=en">
+  <link rel="alternate" hreflang="fa" href="https://mrzroot.github.io/mcptape/?lang=fa">
+  <script src="preferences.js"></script>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+</head>
 <body>
+  <a class="btn skip" href="#main" data-i18n="skip">Skip to content</a>
   <div class="wrap">
     <header>
       <div class="brand">
@@ -72,230 +21,93 @@
         <span class="badge">v1.0.0 · MIT</span>
       </div>
       <div class="controls">
-        <button id="langBtn" type="button">فارسی / EN</button>
-        <button id="themeBtn" type="button">☀️ / 🌙</button>
+        <button id="langBtn" type="button" lang="fa" hidden>فارسی</button>
+        <label class="sr-only" for="theme" data-i18n="themeLabel">Theme</label>
+        <select id="theme" hidden>
+          <option value="system" data-i18n="system">System</option>
+          <option value="light" data-i18n="light">Light</option>
+          <option value="dark" data-i18n="dark">Dark</option>
+        </select>
         <a class="btn" href="https://github.com/mrzroot/mcptape" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://mrzroot.github.io/">mrzroot</a>
+        <a class="btn" data-portfolio href="https://mrzroot.github.io/">mrzroot</a>
       </div>
     </header>
 
+    <main id="main">
     <section class="hero">
-      <h1 data-i18n="heroTitle">Deterministic VCR &amp; Chaos Proxy for MCP Stdio Servers</h1>
+      <div><h1 data-i18n="heroTitle">Deterministic VCR &amp; Chaos Proxy for MCP Stdio Servers</h1>
       <p class="lead" data-i18n="heroLead">
         Record real Model Context Protocol (JSON-RPC 2.0) traffic into .tape.jsonl cassettes, replay offline in CI with zero LLM cost, inject reproducible chaos faults, and catch breaking tools/list schema drift before release.
-      </p>
-      <pre><code>mcptape record --out api.tape.jsonl -- npx -y @modelcontextprotocol/server-github
+      </p></div>
+      <div class="cassette" aria-hidden="true"><div class="cassette-window"><span class="reel"></span><b>JSON-RPC</b><span class="reel"></span></div></div>
+      <pre class="command" dir="ltr" tabindex="0"><code>mcptape record --out api.tape.jsonl -- npx -y @modelcontextprotocol/server-github
 mcptape replay api.tape.jsonl --chaos error --fail-rate 0.25 --tool create_issue
 mcptape diff v1.tape.jsonl v2.tape.jsonl --json</code></pre>
     </section>
 
-    <section class="grid">
+    <section class="grid" aria-label="Features" data-aria="featuresLabel">
       <div class="card">
-        <h3 data-i18n="f1t">1. Record &amp; Replay</h3>
+        <h2 data-i18n="f1t">Record &amp; Replay</h2>
         <p data-i18n="f1d">Proxies NDJSON &amp; Content-Length stdio streams transparently and replays deterministically offline.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="f2t">2. Seeded Chaos</h3>
+        <h2 data-i18n="f2t">Seeded Chaos</h2>
         <p data-i18n="f2d">Test how your agent survives latency spikes, -32099 errors, malformed JSON, dropped replies, or truncated frames.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="f3t">3. Schema Drift Gate</h3>
+        <h2 data-i18n="f3t">Schema Drift Gate</h2>
         <p data-i18n="f3d">Exits 1 in CI when tools are removed, required parameters are added, or input types break backwards compatibility.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="f4t">4. Zero Runtime Deps</h3>
+        <h2 data-i18n="f4t">Zero Runtime Deps</h2>
         <p data-i18n="f4d">Pure Node.js 18+ ESM with TypeScript declarations. Works anywhere without native bindings.</p>
       </div>
     </section>
 
-    <section class="lab">
-      <h2 style="margin-top:0" data-i18n="labTitle">Interactive Schema Diff &amp; Chaos Sandbox (Browser Simulation)</h2>
-      <div class="tabs">
-        <button class="tab active" data-preset="breaking" data-i18n="pBreak">Breaking v1 → v2 Diff</button>
-        <button class="tab" data-preset="safe" data-i18n="pSafe">Backwards-Compatible Diff</button>
-        <button class="tab" data-preset="chaos" data-i18n="pChaos">Simulate Chaos Replay</button>
+    <section class="lab" aria-labelledby="labTitle">
+      <h2 style="margin-top:0" id="labTitle" data-i18n="labTitle">Interactive Schema Diff &amp; Chaos Sandbox (Browser Simulation)</h2>
+      <div class="tabs" role="group" aria-label="Demo presets" data-aria="presetLabel">
+        <button class="tab active" type="button" aria-pressed="false" data-preset="breaking" data-i18n="pBreak">Breaking v1 → v2 Diff</button>
+        <button class="tab" type="button" aria-pressed="false" data-preset="safe" data-i18n="pSafe">Backwards-Compatible Diff</button>
+        <button class="tab" type="button" aria-pressed="false" data-preset="chaos" data-i18n="pChaos">Simulate Chaos Replay</button>
       </div>
       <div class="split">
         <div>
-          <label style="font-size:.85rem;color:var(--muted)" data-i18n="oldLabel">Old Cassette (v1.tape.jsonl)</label>
-          <textarea id="oldTape"></textarea>
+          <label for="oldTape" style="font-size:.85rem;color:var(--muted)" data-i18n="oldLabel">Old Cassette (v1.tape.jsonl)</label>
+          <textarea id="oldTape" dir="ltr" spellcheck="false"></textarea>
         </div>
         <div>
-          <label style="font-size:.85rem;color:var(--muted)" data-i18n="newLabel">New Cassette (v2.tape.jsonl)</label>
-          <textarea id="newTape"></textarea>
+          <label for="newTape" style="font-size:.85rem;color:var(--muted)" data-i18n="newLabel">New Cassette (v2.tape.jsonl)</label>
+          <textarea id="newTape" dir="ltr" spellcheck="false"></textarea>
         </div>
       </div>
       <div style="margin:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <button class="btn-primary" id="runBtn" type="button" data-i18n="runBtn">Run Diff &amp; Inspect</button>
-        <span id="statusBadge"></span>
+        <span id="statusBadge" role="status"></span>
       </div>
-      <pre id="output"></pre>
+      <section class="timeline" aria-labelledby="timeline-title">
+        <h3 id="timeline-title" data-i18n="timelineTitle">Recorded exchange timeline</h3>
+        <p data-i18n="timelineHint">Shows up to 20 exchanges from each cassette in file order. Duration comes from the recording.</p>
+        <div class="scrubber" id="scrubber" hidden>
+          <label for="frame" data-i18n="frame">Playback position</label>
+          <input id="frame" type="range" min="1" max="1" value="1">
+          <output id="frameValue" for="frame">1</output>
+        </div>
+        <div class="tapes">
+          <div class="tape"><h4 data-i18n="before">Original cassette</h4><div id="oldTimeline"></div></div>
+          <div class="tape"><h4 data-i18n="after">New cassette</h4><div id="newTimeline"></div></div>
+        </div>
+      </section>
+      <pre id="output" dir="ltr" tabindex="0" aria-label="Analysis results" data-aria="outputLabel"></pre>
     </section>
 
+    </main>
     <footer>
-      <span>mcptape v1.0.0 · <a href="https://github.com/mrzroot/mcptape/releases/tag/v1.0.0">Release v1.0.0</a></span>
-      <span>Built by <a href="https://mrzroot.github.io/">Mohammadreza Zare (mrzroot)</a></span>
+      <span>mcptape v1.0.0 · <a href="https://github.com/mrzroot/mcptape/releases/tag/v1.0.0" data-i18n="release">Release v1.0.0</a></span>
+      <span><span data-i18n="author">Built by</span> <a data-i18n="authorName" data-portfolio href="https://mrzroot.github.io/">Mohammadreza Zare (mrzroot)</a></span>
     </footer>
   </div>
 
-  <script>
-    const I18N = {
-      en: {
-        heroTitle: "Deterministic VCR & Chaos Proxy for MCP Stdio Servers",
-        heroLead: "Record real Model Context Protocol (JSON-RPC 2.0) traffic into .tape.jsonl cassettes, replay offline in CI with zero LLM cost, inject reproducible chaos faults, and catch breaking tools/list schema drift before release.",
-        f1t: "1. Record & Replay",
-        f1d: "Proxies NDJSON & Content-Length stdio streams transparently and replays deterministically offline.",
-        f2t: "2. Seeded Chaos",
-        f2d: "Test how your agent survives latency spikes, -32099 errors, malformed JSON, dropped replies, or truncated frames.",
-        f3t: "3. Schema Drift Gate",
-        f3d: "Exits 1 in CI when tools are removed, required parameters are added, or input types break backwards compatibility.",
-        f4t: "4. Zero Runtime Deps",
-        f4d: "Pure Node.js 18+ ESM with TypeScript declarations. Works anywhere without native bindings.",
-        labTitle: "Interactive Schema Diff & Chaos Sandbox (Browser Simulation)",
-        pBreak: "Breaking v1 → v2 Diff",
-        pSafe: "Backwards-Compatible Diff",
-        pChaos: "Simulate Chaos Replay",
-        oldLabel: "Old Cassette (v1.tape.jsonl)",
-        newLabel: "New Cassette (v2.tape.jsonl)",
-        runBtn: "Run Diff & Inspect"
-      },
-      fa: {
-        heroTitle: "ضبط‌کننده VCR و شبیه‌ساز خطای Chaos برای سرورهای MCP",
-        heroLead: "ترافیک واقعی Model Context Protocol (JSON-RPC 2.0) را در فایل .tape.jsonl ضبط کنید، در CI کاملاً آفلاین و بدون هزینه LLM بازپخش کنید، خطای Chaos تزریق کنید و تغییرات شکننده اسکیمای tools/list را پیش از انتشار شکار کنید.",
-        f1t: "۱. ضبط و بازپخش آفلاین",
-        f1d: "پروکسی شفاف برای NDJSON و Content-Length با بازپخش قطعی و بدون نیاز به سرور زنده.",
-        f2t: "۲. تزریق خطای تکرارپذیر",
-        f2d: "سنجش تاب‌آوری ایجنت در برابر تأخیر، خطای -32099، JSON خراب، قطع پاسخ یا برش پیام.",
-        f3t: "۳. گیت تشخیص تغییر اسکیما",
-        f3d: "خروج با کد ۱ در CI هنگام حذف ابزار، افزودن پارامتر اجباری یا تغییر نوع پارامترها.",
-        f4t: "۴. بدون وابستگی خارجی",
-        f4d: "نوشته‌شده با Node.js 18+ خالص و فایل تایپ TypeScript.",
-        labTitle: "آزمایشگاه مقایسه اسکیما و شبیه‌ساز Chaos (شبیه‌سازی مرورگر)",
-        pBreak: "تغییر شکننده v1 ← v2",
-        pSafe: "تغییر سازگار (ایمن)",
-        pChaos: "شبیه‌سازی بازپخش Chaos",
-        oldLabel: "کاست قدیمی (v1.tape.jsonl)",
-        newLabel: "کاست جدید (v2.tape.jsonl)",
-        runBtn: "اجرای بررسی و Diff"
-      }
-    };
-
-    const PRESETS = {
-      breaking: {
-        old: [
-          JSON.stringify({ type: "meta", version: 1, command: ["node", "server.js"] }),
-          JSON.stringify({ type: "exchange", seq: 1, latencyMs: 14, method: "tools/list", key: "tools/list:null", response: { jsonrpc: "2.0", id: 1, result: { tools: [{ name: "search_docs", inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } }, { name: "ping", inputSchema: { type: "object", properties: {} } }] } } })
-        ].join("\n"),
-        next: [
-          JSON.stringify({ type: "meta", version: 1, command: ["node", "server.js"] }),
-          JSON.stringify({ type: "exchange", seq: 1, latencyMs: 18, method: "tools/list", key: "tools/list:null", response: { jsonrpc: "2.0", id: 1, result: { tools: [{ name: "search_docs", inputSchema: { type: "object", properties: { query: { type: "string" }, tenant_id: { type: "integer" } }, required: ["query", "tenant_id"] } }] } } })
-        ].join("\n")
-      },
-      safe: {
-        old: [
-          JSON.stringify({ type: "meta", version: 1 }),
-          JSON.stringify({ type: "exchange", seq: 1, latencyMs: 12, method: "tools/list", key: "tools/list:null", response: { jsonrpc: "2.0", id: 1, result: { tools: [{ name: "search_docs", inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } }] } } })
-        ].join("\n"),
-        next: [
-          JSON.stringify({ type: "meta", version: 1 }),
-          JSON.stringify({ type: "exchange", seq: 1, latencyMs: 10, method: "tools/list", key: "tools/list:null", response: { jsonrpc: "2.0", id: 1, result: { tools: [{ name: "search_docs", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "integer" } }, required: ["query"] } }, { name: "health", inputSchema: { type: "object", properties: {} } }] } } })
-        ].join("\n")
-      }
-    };
-
-    const oldEl = document.getElementById("oldTape");
-    const newEl = document.getElementById("newTape");
-    const outEl = document.getElementById("output");
-    const badgeEl = document.getElementById("statusBadge");
-    let mode = "breaking";
-
-    function parseTape(txt) {
-      const tools = new Map();
-      let count = 0;
-      for (const line of txt.split(/\r?\n/)) {
-        if (!line.trim()) continue;
-        const obj = JSON.parse(line);
-        if (obj.type === "exchange") count++;
-        if (obj.method === "tools/list" && obj.response?.result?.tools) {
-          for (const t of obj.response.result.tools) tools.set(t.name, t);
-        }
-      }
-      return { tools, count };
-    }
-
-    function runDiff() {
-      if (mode === "chaos") {
-        badgeEl.innerHTML = '<span class="pill warn">CHAOS: error (-32099) + 250ms</span>';
-        outEl.textContent = JSON.stringify({
-          replayMode: "chaos:error",
-          seed: 42,
-          targetTool: "search_docs",
-          request: { jsonrpc: "2.0", id: 7, method: "tools/call", params: { name: "search_docs", arguments: { query: "auth" } } },
-          injectedResponse: { jsonrpc: "2.0", id: 7, error: { code: -32099, message: "mcptape chaos injected error for tools/call", data: { chaos: "error", tool: "search_docs" } } }
-        }, null, 2);
-        return;
-      }
-      try {
-        const a = parseTape(oldEl.value);
-        const b = parseTape(newEl.value);
-        const breaking = [];
-        const nonBreaking = [];
-        for (const [name, oldT] of a.tools.entries()) {
-          if (!b.tools.has(name)) { breaking.push({ kind: "tool_removed", tool: name }); continue; }
-          const newT = b.tools.get(name);
-          const oP = oldT.inputSchema?.properties || {};
-          const nP = newT.inputSchema?.properties || {};
-          const oR = new Set(oldT.inputSchema?.required || []);
-          const nR = new Set(newT.inputSchema?.required || []);
-          for (const r of nR) if (!oR.has(r)) breaking.push({ kind: "required_param_added", tool: name, param: r });
-          for (const p of Object.keys(oP)) {
-            if (!(p in nP)) breaking.push({ kind: "param_removed", tool: name, param: p });
-            else if (oP[p]?.type !== nP[p]?.type) breaking.push({ kind: "param_type_changed", tool: name, param: p, from: oP[p]?.type, to: nP[p]?.type });
-          }
-          for (const p of Object.keys(nP)) if (!(p in oP) && !nR.has(p)) nonBreaking.push({ kind: "optional_param_added", tool: name, param: p });
-        }
-        for (const name of b.tools.keys()) if (!a.tools.has(name)) nonBreaking.push({ kind: "tool_added", tool: name });
-
-        const ok = breaking.length === 0;
-        badgeEl.innerHTML = ok
-          ? '<span class="pill ok">COMPATIBLE (exit 0)</span>'
-          : `<span class="pill bad">BREAKING (${breaking.length} issues · exit 1)</span>`;
-        outEl.textContent = JSON.stringify({ compatible: ok, breaking, nonBreaking }, null, 2);
-      } catch (e) {
-        badgeEl.innerHTML = '<span class="pill bad">Parse Error</span>';
-        outEl.textContent = String(e);
-      }
-    }
-
-    function applyPreset(name) {
-      mode = name;
-      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.preset === name));
-      const p = PRESETS[name === "chaos" ? "safe" : name];
-      oldEl.value = p.old;
-      newEl.value = p.next;
-      runDiff();
-    }
-
-    document.querySelectorAll(".tab").forEach((btn) => btn.addEventListener("click", () => applyPreset(btn.dataset.preset)));
-    document.getElementById("runBtn").addEventListener("click", runDiff);
-
-    let lang = "en";
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "en" ? "fa" : "en";
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-      for (const el of document.querySelectorAll("[data-i18n]")) {
-        const k = el.getAttribute("data-i18n");
-        if (I18N[lang][k]) el.textContent = I18N[lang][k];
-      }
-    });
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      const curr = document.documentElement.getAttribute("data-theme");
-      document.documentElement.setAttribute("data-theme", curr === "dark" ? "light" : "dark");
-    });
-
-    applyPreset("breaking");
-  </script>
 
 
 </body>
