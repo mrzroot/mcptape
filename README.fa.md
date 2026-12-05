@@ -1,3 +1,5 @@
+<p align="center"><a href="https://mrzroot.github.io/mcptape/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="mcptape (ام‌سی‌پی‌تیپ): MCP VCR & chaos proxy" width="100%"></picture></a></p>
+
 # mcptape (ام‌سی‌پی‌تیپ)
 
 > **ضبط‌کننده قطعی (VCR)، بازپخش آفلاین، شبیه‌ساز خطای Chaos و تشخیص تغییر اسکیما برای سرورهای MCP**
